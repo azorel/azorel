@@ -1,0 +1,43 @@
+{
+  "description": "Multi-agent network — gateway URLs and tokens for inter-agent comms via sessions_send",
+  "agents": {
+    "ikino": {
+      "role": "orchestrator",
+      "host": "WSL2",
+      "tailscale_ip": "100.123.84.91",
+      "gatewayUrl": "ws://100.123.84.91:18789",
+      "gatewayToken": "acfb31a706eb93b6734f169a2ab6d2b60aa80a602e93f7d7",
+      "discord_channel": "1478942518401040547",
+      "discord_channel_name": "#ikino"
+    },
+    "brittany": {
+      "role": "van-hardware",
+      "host": "Pi5",
+      "tailscale_ip": "100.75.197.11",
+      "gatewayUrl": "ws://100.75.197.11:18789",
+      "gatewayToken": "acfb31a706eb93b6734f169a2ab6d2b60aa80a602e93f7d7",
+      "discord_channel": "1475897519908192426",
+      "discord_channel_name": "#brittany"
+    },
+    "azorel": {
+      "role": "comms-external",
+      "host": "Android (Motorola)",
+      "tailscale_ip": "100.118.143.118",
+      "gatewayUrl": "ws://100.118.143.118:18789",
+      "gatewayToken": "1841ea3dbb8c625a60a3b7e5e3330833dd940a99d510267d",
+      "discord_channel": "1475897521523130509",
+      "discord_channel_name": "#azorel"
+    }
+  },
+  "shared": {
+    "board_channel": "1478432567433760839",
+    "board_channel_name": "#skimper",
+    "guild_id": "1304894938118488125",
+    "allowed_sender": "264089158107136001"
+  },
+  "inter_agent_comms": {
+    "method": "sessions_send with gatewayUrl + gatewayToken",
+    "note": "Each agent uses sessions_send(gatewayUrl, gatewayToken, message) to reach others. Do NOT use Discord messages for inter-agent coordination."
+  },
+  "updated": "2026-03-05"
+}
